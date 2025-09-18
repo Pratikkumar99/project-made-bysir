@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vidGen - Video Generator</title>
+    <link rel="shortcuvt icon" href="favicon.ico" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="/js/mobile-menu.js" defer></script>
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="logo-container">
+        <div class="icon-logo">
+          <i class="fas fa-video"></i>
+          <h1 class="logo-text">vidGen</h1>
+        </div>
+        <div id="profileDropdownWrapper"></div>
+        <button class="mobile-menu-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#generator" class="nav-item active">Generator</a>
+        <a href="#faqs" class="nav-item">FAQs</a>
+        <a href="#feedback" class="nav-item">Feedback</a>
+        <a href="#about" class="nav-item">About</a>
+        <button id="darkModeToggle" title="Toggle Dark Mode">
+          <i id="themeIcon" class="fas fa-moon"></i>
+        </button>
+      </nav>
+      <div class="auth-buttons">
+        <button class="auth-btn login-btn">Login</button>
+        <button class="auth-btn signup-btn">Sign Up</button>
+      </div>
+
+      <nav class="mobile-nav-menu hidden">
+        <a href="#generator" class="nav-item active">Generator</a>
+        <a href="#faqs" class="nav-item">FAQs</a>
+        <a href="#feedback" class="nav-item">Feedback</a>
+        <a href="#about" class="nav-item">About</a>
+        <div class="auth-buttons-mobile">
+          <button class="auth-btn login-btn">Login</button>
+          <button class="auth-btn signup-btn">Sign Up</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Limit Notification -->
+    <div id="limit-notification" class="hiddenitem">
+      <div class="notification-content">
+        <h3>You've reached your generation limit</h3>
+        <p>Need to login to continue creating videos.</p>
+        <button id="upgrade-now">Login</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+      <div class="dashboard" id="generator">
+        <div class="panel">
+          <div class="tab-container">
+            <div class="tab active" data-tab="generator">
+              <i class="fas fa-cogs"></i> Generator
+            </div>
+            <div class="tab" data-tab="history">
+              <i class="fas fa-history"></i> History
+              <span class="tab-badge" id="history-badge">0</span>
+            </div>
+          </div>
+
+          <div class="tab-content active" id="generator-tab">
+            <div class="settings-group">
+              <h3 class="settings-group-title">
+                <i class="fas fa-align-left"></i> Content Settings
+              </h3>
+
+              <div class="form-group">
+                <label for="text">Script Text</label>
+                <textarea
+                  id="text"
+                  placeholder="Enter your script here..."
+                ></textarea>
+                <div class="word-count-container">
+                  <span>Words Used:</span>
+                  <span id="wordsUsed" class="word-count">0</span>
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="language">Language</label>
+                  <select id="language">
+                    <option value="en" selected>English</option>
+                    <option value="hi">Hindi</option>
+                    <option value="ar">Arabic</option>
+                    <option value="fr">French</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="style">Style</label>
+                  <select id="style">
+                    <option value="style_1">Style 1 (Minimal)</option>
+                    <option value="style_2" selected>Style 2 (Elegant)</option>
+                    <option value="style_3">Style 3 (Modern)</option>
+                    <option value="style_4">Style 4 (Vibrant)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <h3 class="settings-group-title">
+                <i class="fas fa-film"></i> Video Settings
+              </h3>
+
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="video_assets">Video Assets</label>
+                  <select id="video_assets">
+                    <option value="images">Images Only</option>
+                    <option value="videos">Videos Only</option>
+                    <option value="video" selected>
+                      Both (Images + Videos)
+                    </option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="resolution">Resolution</label>
+                  <select id="resolution">
+                    <option value="720p">720p (HD)</option>
+                    <option value="1080p" selected>1080p (Full HD)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="compression">Compression</label>
+                <select id="compression">
+                  <option value="studio">
+                    No compression (Studio quality)
+                  </option>
+                  <option value="social_media">
+                    Moderate compression (Social media)
+                  </option>
+                  <option value="web" selected>
+                    High compression (Web optimized)
+                  </option>
+                </select>
+                <p class="form-hint">
+                  Higher compression reduces file size but may affect quality
+                </p>
+              </div>
+
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="no_of_words">Words per Scene</label>
+                  <input
+                    type="number"
+                    id="nanoworlds"
+                    min="1"
+                    max="20"
+                    value="4"
+                  />
+                  <p class="form-hint">
+                    Controls how many words appear at once
+                  </p>
+                </div>
+
+                <div class="form-group">
+                  <label for="font_size">Font Size</label>
+                  <input
+                    type="number"
+                    id="font_size"
+                    min="10"
+                    max="200"
+                    value="100"
+                  />
+                  <p class="form-hint">Relative size of text (10-200)</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <h3 class="settings-group-title">
+                <i class="fas fa-toggle-on"></i> Feature Toggles
+              </h3>
+
+              <div class="two-col">
+                <div class="form-group">
+                  <label>Text Animation</label>
+                  <div class="toggle-group">
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="animation" checked />
+                      <span class="slider"></span>
+                    </label>
+                    <span id="animation-label">Enabled</span>
+                  </div>
+                  <p class="form-hint">Animate text appearance</p>
+                </div>
+
+                <div class="form-group">
+                  <label>Progress Bar</label>
+                  <div class="toggle-group">
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="show_progress_bar" checked />
+                      <span class="slider"></span>
+                    </label>
+                    <span id="progress-bar-label">Enabled</span>
+                  </div>
+                  <p class="form-hint">Show progress bar at bottom</p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Watermark</label>
+                <div class="toggle-group">
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="watermark" checked />
+                    <span class="slider"></span>
+                  </label>
+                  <span id="watermark-label">Enabled</span>
+                </div>
+                <p class="form-hint">Add subtle watermark in corner</p>
+              </div>
+            </div>
+
+            <button class="toggle-advanced" id="toggle-advanced">
+              <i class="fas fa-chevron-down"></i> Advanced Settings
+            </button>
+
+            <div class="advanced-settings">
+              <div class="advanced-content" id="advanced-content">
+                <div class="settings-group">
+                  <h3 class="settings-group-title">
+                    <i class="fas fa-palette"></i> Design Customization
+                  </h3>
+
+                  <div class="three-col">
+                    <div class="form-group">
+                      <label for="color_text1">Primary Text Color</label>
+                      <div class="color-picker">
+                        <input type="color" id="color_text1" value="#4361ee" />
+                        <input
+                          type="text"
+                          id="color_text1_hex"
+                          value="#4361ee"
+                          readonly
+                        />
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="color_text2">Secondary Text Color</label>
+                      <div class="color-picker">
+                        <input type="color" id="color_text2" value="#3a0ca3" />
+                        <input
+                          type="text"
+                          id="color_text2_hex"
+                          value="#3a0ca3"
+                          readonly
+                        />
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="color_bg">Background Color</label>
+                      <div class="color-picker">
+                        <input type="color" id="color_bg" value="#f8f9fa" />
+                        <input
+                          type="text"
+                          id="color_bg_hex"
+                          value="#f8f9fa"
+                          readonly
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="position_y">Text Position (Y-axis)</label>
+                    <input
+                      type="range"
+                      id="position_y"
+                      min="0"
+                      max="100"
+                      value="55"
+                    />
+                    <span id="position_y_value">55%</span>
+                    <p class="form-hint">
+                      Vertical position of text (0% top, 100% bottom)
+                    </p>
+                  </div>
+                </div>
+
+                <div class="settings-group">
+                  <h3 class="settings-group-title">
+                    <i class="fas fa-expand"></i> Output Settings
+                  </h3>
+
+                  <div class="form-group">
+                    <label for="video_type">Video Type</label>
+                    <select id="video_type">
+                      <option value="portrait">Portrait (9:16)</option>
+                      <option value="landscape" selected>
+                        Landscape (16:9)
+                      </option>
+                      <option value="square">Square (1:1)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="transcription_format"
+                      >Transcription Format</label
+                    >
+                    <select id="transcription_format">
+                      <option value="segment" selected>Segmented</option>
+                      <option value="continuous">Continuous</option>
+                    </select>
+                    <p class="form-hint">How text appears in the video</p>
+                  </div>
+                  <div class="form-group">
+                    <label for="videoSource">Video Source</label>
+                    <select id="videoSource">
+                      <option value="avatarMix" selected>Avatar Mix</option>
+                      <option value="stockClips">Stock Clips</option>
+                      <option value="slides">Slides</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content" id="history-tab">
+            <div class="history-header">
+              <h3 class="settings-group-title">
+                <i class="fas fa-history"></i> Generation History
+              </h3>
+              <button id="delete-all-history" class="btn btn-danger" style="margin-left: auto;">
+                <i class="fas fa-trash"></i> Delete All
+              </button>
+            </div>
+            <div id="history-list" class="history-container">
+              <div class="history-item">
+                <div class="history-item-header">
+                  <span class="history-item-title">Video #1</span>
+                  <span class="history-item-date">2024-03-20 15:30</span>
+                </div>
+                <div class="history-item-preview">
+                  <div class="history-item-text">
+                    This is a sample video generation history item. Your
+                    generated videos will appear here.
+                  </div>
+                </div>
+                <div class="history-item-actions">
+                  <button class="btn btn-success">
+                    <i class="fas fa-download"></i> Download
+                  </button>
+                  <button class="btn">
+                    <i class="fas fa-trash"></i> Delete
+                  </button>
+                </div>
+              </div>
+              <p class="empty-message" style="display: none">
+                No generation history yet. Create your first video to see it
+                here.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title"><i class="fas fa-eye"></i> Video Preview</h2>
+
+          <div class="preview-section" id="preview-section">
+            <div class="preview-placeholder" id="preview-placeholder">
+              <i class="fas fa-video"></i>
+              <div>
+                <h3>Video Preview</h3>
+              </div>
+            </div>
+            <div
+              class="video-player"
+              id="video-player"
+              style="display: none"
+            ></div>
+          </div>
+
+          <div class="progress-container" id="progress-container">
+            <div class="progress-bar">
+              <div class="progress" id="progress"></div>
+            </div>
+            <div class="progress-text" id="progress-text">
+              Preparing generation...
+            </div>
+          </div>
+
+          <div class="spinner" id="spinner"></div>
+
+          <button id="generate-btn" class="btn btn-block">
+            <i class="fas fa-magic"></i> Generate Video
+          </button>
+
+          <div
+            class="response-container"
+            id="response-container"
+            style="display: none"
+          ></div>
+
+          <div class="video-controls" id="video-controls" style="display: none">
+            <a href="#" id="download-btn" class="btn btn-success btn-block">
+              <i class="fas fa-download"></i> Download Video
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info section -->
+      <section id="about">
+        <div id="infoSection" class="info-content">
+          <h2>What is <i>vidGen</i> Video Generator?</h2>
+          <p>
+            <strong><i>vidGen</i> </strong> is platform that converts your ideas
+            and text into fully customized, high-quality videos — instantly.
+            Whether you're a content creator, educator, or business
+            professional, we help you bring your message to life with just a few
+            clicks.
+          </p>
+
+          <h3>Why Choose Us?</h3>
+          <ul>
+            <li><strong>Instant video generation</strong> from user input</li>
+            <li>
+              <strong>Wide range of templates</strong> and customization options
+            </li>
+            <li>
+              <strong>Multi-language support</strong> for diverse audiences
+            </li>
+            <li><strong>Real-time preview</strong> and downloadable results</li>
+          </ul>
+
+          <h3>Key Features</h3>
+          <h4>AI Text-to-Video</h4>
+          <ul>
+            <li>Convert text prompts into engaging visuals</li>
+            <li>Choose from different themes, voices, and styles</li>
+            <li>Perfect for marketing, education, social media, and more</li>
+          </ul>
+
+          <h4>Customizable Output</h4>
+          <ul>
+            <li>Add branding, logos, and personalized elements</li>
+            <li>Set font styles, color schemes, and video resolutions</li>
+          </ul>
+
+          <h4>video Generation</h4>
+          <ul>
+            <li>Secure and fast API for real-time video rendering</li>
+            <li>Seamless backend integration</li>
+          </ul>
+
+          <h3>Who is it for?</h3>
+          <ul>
+            <li>
+              <strong>Content Creators</strong> – Turn scripts into shareable
+              videos
+            </li>
+            <li>
+              <strong>Educators</strong> – Visualize lessons and tutorials
+            </li>
+            <li>
+              <strong>Marketers</strong> – Produce promotional and explainer
+              videos
+            </li>
+            <li>
+              <strong>Businesses</strong> – Automate onboarding, training, or
+              announcements
+            </li>
+          </ul>
+
+          <h3>Data Privacy & Performance</h3>
+          <ul>
+            <li>Real-time processing with no content retention</li>
+            <li>End-to-end encryption and secure API communication</li>
+          </ul>
+        </div>
+      </section>
+      <section class="feedback-section" id="feedback">
+        <div class="feedback-container">
+          <h2 class="section-title">Share Your Feedback</h2>
+          <p class="section-subtitle">We value your thoughts and suggestions</p>
+
+          <div class="feedback-grid">
+            <!-- Feedback Form -->
+            <div class="feedback-form-card">
+              <div class="card-header">
+                <h3>Submit Feedback</h3>
+                <div class="form-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+
+              <form id="feedbackForm" class="modern-form">
+                <div class="form-group floating">
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    placeholder=" "
+                  />
+                  <label for="name">Your Name</label>
+                  <div class="underline"></div>
+                </div>
+
+                <div class="form-group floating">
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    placeholder=" "
+                  />
+                  <label for="email">Email Address</label>
+                  <div class="underline"></div>
+                </div>
+                <div class="card">
+                  <p>Your Rating :</p>
+                  <br>
+                  <span onclick="feedstar(1)" class="star">★</span>
+                  <span onclick="feedstar(2)" class="star">★</span>
+                  <span onclick="feedstar(3)" class="star">★</span>
+                  <span onclick="feedstar(4)" class="star">★</span>
+                  <span onclick="feedstar(5)" class="star">★</span>
+                  <br>
+                  <br>
+                  <p id="output">Rating is : <span id="rating">0</span>/5</p>
+                </div>
+                <div class="form-group floating">
+                  <textarea
+                    id="feedbacktext"
+                    name="feedback"
+                    required
+                    placeholder=" "
+                    rows="4"
+                  ></textarea>
+                  <label for="feedbacktext">Your Feedback</label>
+                  <div class="underline"></div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                  <span>Submit Feedback</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                </button>
+              </form>
+            </div>
+
+            <!-- Feedback List -->
+            <div class="feedback-list-card">
+              <div class="card-header">
+                <h3>Recent Feedback</h3>
+                <div class="refresh-btn" id="refreshFeedback">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <polyline points="1 20 1 14 7 14"></polyline>
+                    <path
+                      d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="feedback-list" id="feedbackList">
+                <div class="empty-state">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="48"
+                    height="48"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                    ></path>
+                  </svg>
+                  <p>No feedback yet</p>
+                  <small>Be the first to share your thoughts</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="faq-section" id="faqs">
+        <div class="container">
+          <div class="faq-header">
+            <h2>
+              <i class="fas fa-question-circle"></i> Frequently Asked Questions
+            </h2>
+            <p>Find quick answers to common questions about vidGen</p>
+          </div>
+
+          <div class="faq-grid">
+            <!-- FAQ Item 1 -->
+            <div class="faq-card">
+              <div class="faq-question">
+                <h3>What video formats does vidGen support?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  vidGen supports MP4, MOV, and WebM formats in resolutions up
+                  to 4K. All videos are optimized for web and mobile playback.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="faq-card">
+              <div class="faq-question">
+                <h3>How long does video generation take?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Most videos generate in under 2 minutes. Complex projects with
+                  multiple scenes may take up to 5 minutes.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="faq-card">
+              <div class="faq-question">
+                <h3>Can I customize the voiceover?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Yes! Choose from 25+ natural-sounding voices across 8
+                  languages, with adjustable pitch and speed controls.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="faq-card">
+              <div class="faq-question">
+                <h3>Is there a limit to video length?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Free accounts can create videos up to 1 minute. Pro accounts
+                  enjoy 10 minute videos with no watermark.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ Item 5 -->
+            <div class="faq-card">
+              <div class="faq-question">
+                <h3>How do I cancel my subscription?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  You can manage subscriptions in Account Settings.
+                  Cancellations take effect at the end of your billing cycle.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ Item 6 -->
+            <div class="faq-card">
+              <div class="faq-question">
+                <h3>Can I use my own media?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Absolutely! Upload your own images, videos, and audio files to
+                  personalize your creations.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HTML -->
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3>vidGen</h3>
+          <p>
+            Transform your text into professional videos with complete
+            customization.
+          </p>
+          <div class="social-links">
+            <a href="https://x.com/" target="_blank"
+              ><i class="fa-brands fa-x-twitter"></i
+            ></a>
+            <a href="https://www.facebook.com/" target="_blank"
+              ><i class="fab fa-facebook"></i
+            ></a>
+            <a href="https://www.instagram.com/" target="_blank"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a href="https://www.linkedin.com/" target="_blank"
+              ><i class="fab fa-linkedin"></i
+            ></a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#generator">Video Generator</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#faqs">FAQs</a></li>
+            <li><a href="#feedback">Feedback</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Support</h3>
+          <ul>
+            <li><a href="#faqs">FAQs</a></li>
+            <li><a href="#feedback">Feedback</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="privacy.html" target="_blank">Terms of Service</a></li>
+            <li><a href="pricing.html" target="_blank">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>&copy; <span id="year"></span> vidGen. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="js/main.js"></script>
+    <script src="js/testimonial.js"></script>
+    <script>
+      // Star rating functionality
+      function feedstar(n) {
+        document.getElementById("rating").innerText = n;
+        const stars = document.querySelectorAll(".star");
+        stars.forEach((star, index) => {
+          if (index < n) {
+            star.style.color = "gold";
+          } else {
+            star.style.color = "#ccc";
+          }
+        });
+      }
+
+      // Set current year in footer
+      document.getElementById("year").innerText = new Date().getFullYear();
+    </script>
+  </body>
+</html>

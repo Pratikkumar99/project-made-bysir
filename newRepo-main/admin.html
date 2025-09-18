@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Feedback Management</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="loginPage" class="login-container">
+      <div class="login-card slide-in">
+        <div class="login-header">
+          <img src="https://ui-avatars.com/api/?name=Feedback&background=4361ee&color=fff&rounded=true&size=128" alt="Logo" class="login-logo">
+          <h2>Admin Login</h2>
+          <p>Access your feedback management dashboard</p>
+        </div>
+        <form id="adminLoginForm">
+          <input type="hidden" name="task" value="auth" />
+          <input type="hidden" name="action" value="login" />
+          <input type="hidden" name="userType" value="Admin" />
+          <input type="hidden" name="website" value="VideGen" />
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-control"
+              required
+              placeholder="Enter your email"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-control"
+              required
+              placeholder="Enter your password"
+            />
+          </div>
+
+          <button type="submit" class="login-btn" id="loginButton">
+            <span id="loginButtonText">Login</span>
+            <span id="loginButtonSpinner" class="spinner" style="display: none;"></span>
+          </button>
+        </form>
+        <div class="login-footer">
+          <p>Forgot your password? <a href="#" style="color: var(--primary-color);">Reset it here</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="dashboardPage" class="container" style="display: none">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div class="sidebar-header">
+          <img src="https://ui-avatars.com/api/?name=Feedback&background=4361ee&color=fff&rounded=true" alt="Logo">
+          <div>
+            <h3>Feedback Admin</h3>
+            <p>Welcome, <span id="adminName">Admin</span></p>
+          </div>
+        </div>
+
+        <div class="sidebar-menu">
+          <ul>
+            <li>
+              <a href="#" class="active">
+                <i class="fas fa-tachometer-alt menu-icon"></i> 
+                Dashboard
+              </a>
+            </li>
+            <li>
+              <a href="#" id="logoutBtn">
+                <i class="fas fa-sign-out-alt menu-icon"></i> 
+                Logout
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <div class="header">
+          <h1>Feedback Management</h1>
+          <div class="user-menu">
+            <img
+              src="https://ui-avatars.com/api/?name=Admin&background=4361ee&color=fff"
+              alt="Admin"
+            />
+            <span>Administrator</span>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-cards">
+          <div class="card total">
+            <div class="card-header">
+              <div class="card-title">Total Feedback</div>
+              <div class="card-icon total">
+                <i class="fas fa-comments"></i>
+              </div>
+            </div>
+            <div class="card-value" id="totalFeedback">0</div>
+            <div class="card-change positive">
+              <i class="fas fa-arrow-up"></i> 12% from last week
+            </div>
+          </div>
+
+          <div class="card pending">
+            <div class="card-header">
+              <div class="card-title">Pending</div>
+              <div class="card-icon pending">
+                <i class="fas fa-clock"></i>
+              </div>
+            </div>
+            <div class="card-value" id="pendingFeedback">0</div>
+            <div class="card-change negative">
+              <i class="fas fa-arrow-down"></i> 5% from last week
+            </div>
+          </div>
+
+          <div class="card approved">
+            <div class="card-header">
+              <div class="card-title">Approved</div>
+              <div class="card-icon approved">
+                <i class="fas fa-check"></i>
+              </div>
+            </div>
+            <div class="card-value" id="approvedFeedback">0</div>
+            <div class="card-change positive">
+              <i class="fas fa-arrow-up"></i> 8% from last week
+            </div>
+          </div>
+
+          <div class="card rejected">
+            <div class="card-header">
+              <div class="card-title">Rejected</div>
+              <div class="card-icon rejected">
+                <i class="fas fa-times"></i>
+              </div>
+            </div>
+            <div class="card-value" id="rejectedFeedback">0</div>
+            <div class="card-change negative">
+              <i class="fas fa-arrow-down"></i> 3% from last week
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback Table -->
+        <div class="feedback-table-container">
+          <div class="table-header">
+            <h2 class="table-title">Recent Feedback</h2>
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" placeholder="Search feedback...">
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Feedback</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="feedbackTableBody">
+                <!-- Feedback items will be loaded here -->
+                <tr>
+                  <td colspan="7" style="text-align: center; padding: 40px;">
+                    <div style="color: var(--gray-color);">
+                      <i class="fas fa-spinner fa-spin" style="font-size: 24px; margin-bottom: 16px;"></i>
+                      <p>Loading feedback data...</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+      <i class="fas fa-check-circle"></i>
+      <span id="notification-message">Notification message here</span>
+    </div>
+
+    <!-- Feedback Detail Modal -->
+    <div class="modal-overlay" id="feedbackModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 class="modal-title">Feedback Details</h3>
+          <button class="modal-close" id="closeModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="feedback-detail">
+            <div class="detail-row">
+              <span class="detail-label">ID:</span>
+              <span class="detail-value" id="modal-feedback-id"></span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Name:</span>
+              <span class="detail-value" id="modal-feedback-name">N/A</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Email:</span>
+              <span class="detail-value" id="modal-feedback-email">N/A</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Date:</span>
+              <span class="detail-value" id="modal-feedback-date">N/A</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Status:</span>
+              <span class="detail-value" id="modal-feedback-status">N/A</span>
+            </div>
+            <div class="detail-row full-width">
+              <span class="detail-label">Feedback:</span>
+              <div class="detail-value" id="modal-feedback-text" style="white-space: pre-wrap; background: #f8fafc; padding: 12px; border-radius: 8px; margin-top: 8px;">N/A</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="action-btn approve-btn" id="modal-approve-btn">
+            <i class="fas fa-check"></i> Approve
+          </button>
+          <button class="action-btn reject-btn" id="modal-reject-btn">
+            <i class="fas fa-times"></i> Reject
+          </button>
+          <button class="action-btn delete-btn" id="modal-delete-btn">
+            <i class="fas fa-trash"></i> Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Enhanced Feedback Management System
+const API_BASE_URL = "https://ltqlisa626.execute-api.us-east-2.amazonaws.com/api";
+const PROJECT_TYPE = "FeedbackSystem";
+const POLL_INTERVAL = 30000; // 30 seconds
+const LOCAL_STORAGE_KEYS = {
+  PENDING: 'pendingFeedback',
+  APPROVED: 'approvedFeedback',
+  REJECTED: 'rejectedFeedback',
+  ADMIN: 'adminData',
+  TOKEN: 'adminToken'
+};
+
+class FeedbackManager {
+  constructor() {
+    this.authToken = null;
+    this.currentAdmin = null;
+    this.pollingInterval = null;
+    this.init();
+  }
+
+  async init() {
+    this.checkAuthState();
+    this.setupEventListeners();
+  }
+
+  // Authentication Methods
+  checkAuthState() {
+    this.authToken = localStorage.getItem(LOCAL_STORAGE_KEYS.TOKEN);
+    const adminData = localStorage.getItem(LOCAL_STORAGE_KEYS.ADMIN);
+    
+    if (this.authToken && adminData) {
+      this.currentAdmin = JSON.parse(adminData);
+      this.showDashboard();
+      this.loadFeedback();
+      this.startPolling();
+    }
+  }
+
+  async handleLogin(email, password) {
+    try {
+      this.showLoadingState(true);
+      
+      const response = await this.apiRequest({
+        task: "auth",
+        action: "login",
+        name: "Admin",
+        email: email,
+        password: password,
+        website: "VideGen"
+      });
+
+      if (response.token) {
+        this.authToken = response.token;
+        this.currentAdmin = {
+          email: email,
+          name: response.user?.name || "Admin"
+        };
+
+        localStorage.setItem(LOCAL_STORAGE_KEYS.TOKEN, this.authToken);
+        localStorage.setItem(LOCAL_STORAGE_KEYS.ADMIN, JSON.stringify(this.currentAdmin));
+
+        this.showDashboard();
+        this.loadFeedback();
+        this.startPolling();
+      }
+    } catch (error) {
+      this.showNotification(error.message, "error");
+    } finally {
+      this.showLoadingState(false);
+    }
+  }
+
+  logout() {
+    localStorage.removeItem(LOCAL_STORAGE_KEYS.TOKEN);
+    localStorage.removeItem(LOCAL_STORAGE_KEYS.ADMIN);
+    this.authToken = null;
+    this.currentAdmin = null;
+    this.stopPolling();
+    
+    document.getElementById("loginPage").style.display = "flex";
+    document.getElementById("dashboardPage").style.display = "none";
+  }
+
+  // Feedback Management Methods
+  async loadFeedback() {
+    try {
+      let apiFeedbacks = [];
+      let localFeedbacks = [];
+      
+      // Try to get feedback from API first
+      try {
+        const response = await this.apiRequest({
+          task: 'fetch',
+          projectType: PROJECT_TYPE
+        });
+        
+        apiFeedbacks = response.items || response;
+      } catch (apiError) {
+        console.warn("API fetch failed, using local data only:", apiError);
+      }
+      
+      // Get feedback from localStorage
+      localFeedbacks = this.getLocalFeedback();
+      
+      // Combine and deduplicate feedback
+      const allFeedbacks = this.mergeFeedbackSources(apiFeedbacks, localFeedbacks);
+      
+      // Update stats and UI
+      this.updateFeedbackStats(allFeedbacks);
+      this.renderFeedbackTable(allFeedbacks);
+      
+      // Sync local storage with current state
+      this.syncLocalStorage(allFeedbacks);
+      
+    } catch (error) {
+      console.error("Error loading feedback:", error);
+      this.showNotification("Error loading feedback", "error");
+      this.showErrorState();
+    }
+  }
+
+  async updateFeedbackStatus(feedbackId, newStatus) {
+    try {
+      // Update in API if not a local-only item
+      if (!feedbackId.startsWith("local_")) {
+        await this.apiRequest({
+          task: 'data',
+          operation: 'update',
+          projectType: PROJECT_TYPE,
+          itemId: feedbackId,
+          data: { status: newStatus }
+        });
+      }
+      
+      // Update in local storage
+      this.updateLocalFeedbackStatus(feedbackId, newStatus);
+      
+      // Reload feedback
+      this.loadFeedback();
+      this.showNotification(`Feedback ${newStatus} successfully`, "success");
+      
+    } catch (error) {
+      console.error(`Error updating feedback status to ${newStatus}:`, error);
+      this.showNotification(`Failed to update status: ${error.message}`, "error");
+    }
+  }
+
+  async deleteFeedback(feedbackId) {
+    if (!confirm("Are you sure you want to delete this feedback?")) return;
+    
+    try {
+      // Delete from API if not a local-only item
+      if (!feedbackId.startsWith("local_")) {
+        await this.apiRequest({
+          task: 'data',
+          operation: 'delete',
+          projectType: PROJECT_TYPE,
+          itemId: feedbackId
+        });
+      }
+      
+      // Delete from local storage
+      this.removeLocalFeedback(feedbackId);
+      
+      // Reload feedback
+      this.loadFeedback();
+      this.showNotification("Feedback deleted successfully", "success");
+      
+    } catch (error) {
+      console.error("Error deleting feedback:", error);
+      this.showNotification(`Failed to delete: ${error.message}`, "error");
+    }
+  }
+
+  // Helper Methods
+  async apiRequest(data) {
+    const response = await fetch(API_BASE_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(this.authToken ? { "Authorization": `Bearer ${this.authToken}` } : {})
+      },
+      body: JSON.stringify(data)
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+    }
+
+    return await response.json();
+  }
+
+  getLocalFeedback() {
+    const pending = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.PENDING) || "[]");
+    const approved = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.APPROVED) || "[]");
+    const rejected = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.REJECTED) || "[]");
+    
+    return [...pending, ...approved, ...rejected].map(item => ({
+      ...item,
+      // Mark local items with special ID
+      itemId: item.itemId || `local_${item.date}_${Math.random().toString(36).substr(2, 9)}`
+    }));
+  }
+
+  mergeFeedbackSources(apiFeedbacks, localFeedbacks) {
+    // Create a map to avoid duplicates
+    const feedbackMap = new Map();
+    
+    // Add API feedback first
+    apiFeedbacks.forEach(feedback => {
+      if (feedback.itemId) {
+        feedbackMap.set(feedback.itemId, feedback);
+      }
+    });
+    
+    // Add local feedback, overwriting only if it's newer
+    localFeedbacks.forEach(localFeedback => {
+      const existing = feedbackMap.get(localFeedback.itemId);
+      
+      if (!existing || new Date(localFeedback.date) > new Date(existing.date)) {
+        feedbackMap.set(localFeedback.itemId, localFeedback);
+      }
+    });
+    
+    return Array.from(feedbackMap.values());
+  }
+
+  updateLocalFeedbackStatus(feedbackId, newStatus) {
+    const allFeedbacks = this.getLocalFeedback();
+    const feedbackIndex = allFeedbacks.findIndex(f => f.itemId === feedbackId);
+    
+    if (feedbackIndex !== -1) {
+      const updatedFeedback = { 
+        ...allFeedbacks[feedbackIndex], 
+        status: newStatus,
+        lastUpdated: new Date().toISOString()
+      };
+      
+      // Remove from all categories first
+      this.removeLocalFeedback(feedbackId);
+      
+      // Add to the correct category
+      const targetKey = newStatus === 'approved' ? LOCAL_STORAGE_KEYS.APPROVED :
+                      newStatus === 'rejected' ? LOCAL_STORAGE_KEYS.REJECTED :
+                      LOCAL_STORAGE_KEYS.PENDING;
+      
+      const targetArray = JSON.parse(localStorage.getItem(targetKey) || "[]");
+      targetArray.push(updatedFeedback);
+      localStorage.setItem(targetKey, JSON.stringify(targetArray));
+    }
+  }
+
+  removeLocalFeedback(feedbackId) {
+    [LOCAL_STORAGE_KEYS.PENDING, LOCAL_STORAGE_KEYS.APPROVED, LOCAL_STORAGE_KEYS.REJECTED].forEach(key => {
+      const items = JSON.parse(localStorage.getItem(key) || "[]");
+      const filtered = items.filter(item => item.itemId !== feedbackId);
+      localStorage.setItem(key, JSON.stringify(filtered));
+    });
+  }
+
+  syncLocalStorage(allFeedbacks) {
+    const pending = allFeedbacks.filter(f => f.status === 'pending');
+    const approved = allFeedbacks.filter(f => f.status === 'approved');
+    const rejected = allFeedbacks.filter(f => f.status === 'rejected');
+    
+    localStorage.setItem(LOCAL_STORAGE_KEYS.PENDING, JSON.stringify(pending));
+    localStorage.setItem(LOCAL_STORAGE_KEYS.APPROVED, JSON.stringify(approved));
+    localStorage.setItem(LOCAL_STORAGE_KEYS.REJECTED, JSON.stringify(rejected));
+  }
+
+  // UI Methods
+  showDashboard() {
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("dashboardPage").style.display = "flex";
+    
+    if (this.currentAdmin) {
+      document.getElementById("adminName").textContent = this.currentAdmin.name;
+    }
+  }
+
+  updateFeedbackStats(feedbacks) {
+    const total = feedbacks.length;
+    const pending = feedbacks.filter(f => f.status === 'pending').length;
+    const approved = feedbacks.filter(f => f.status === 'approved').length;
+    const rejected = feedbacks.filter(f => f.status === 'rejected').length;
+    
+    document.getElementById("totalFeedback").textContent = total;
+    document.getElementById("pendingFeedback").textContent = pending;
+    document.getElementById("approvedFeedback").textContent = approved;
+    document.getElementById("rejectedFeedback").textContent = rejected;
+  }
+
+  renderFeedbackTable(feedbacks) {
+    const tableBody = document.getElementById("feedbackTableBody");
+    tableBody.innerHTML = "";
+    
+    if (feedbacks.length === 0) {
+      tableBody.innerHTML = `
+        <tr>
+          <td colspan="7" class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <p>No feedback found</p>
+          </td>
+        </tr>
+      `;
+      return;
+    }
+    
+    feedbacks.forEach(feedback => {
+      const row = document.createElement("tr");
+      row.classList.add("fade-in");
+      
+      const date = new Date(feedback.date || feedback.data?.date);
+      const formattedDate = date.toLocaleDateString() + " " + date.toLocaleTimeString();
+      
+      const status = feedback.status || feedback.data?.status || "pending";
+      const statusClass = `status-${status}`;
+      const statusIcon = 
+        status === "pending" ? "fa-clock" :
+        status === "approved" ? "fa-check" : "fa-times";
+      
+      const feedbackId = feedback.itemId;
+      const name = feedback.name || feedback.data?.name || "Anonymous";
+      const email = feedback.email || feedback.data?.email || "N/A";
+      const feedbackText = feedback.text || feedback.data?.text || "";
+      
+      row.innerHTML = `
+        <td>${name}</td>
+        <td>${email}</td>
+        <td class="feedback-text">${feedbackText.substring(0, 50) + (feedbackText.length > 50 ? '...' : '')}</td>
+        <td>${formattedDate}</td>
+        <td>
+          <span class="status-badge ${statusClass}">
+            <i class="fas ${statusIcon}"></i>
+            ${status}
+          </span>
+        </td>
+        <td>
+          <div class="action-buttons">
+            ${status !== "approved" ? `
+            <button class="action-btn approve-btn" data-id="${feedbackId}" data-name="${name}">
+              <i class="fas fa-check"></i> Approve
+            </button>` : ''}
+            ${status !== "rejected" ? `
+            <button class="action-btn reject-btn" data-id="${feedbackId}" data-name="${name}">
+              <i class="fas fa-times"></i> Reject
+            </button>` : ''}
+            <button class="action-btn delete-btn" data-id="${feedbackId}" data-name="${name}">
+              <i class="fas fa-trash"></i> Delete
+            </button>
+          </div>
+        </td>
+      `;
+      
+      tableBody.appendChild(row);
+    });
+    
+    // Add event listeners to all action buttons
+    document.querySelectorAll(".approve-btn").forEach(btn => {
+      btn.addEventListener("click", () => this.updateFeedbackStatus(
+        btn.dataset.id, 
+        "approved"
+      ));
+    });
+    
+    document.querySelectorAll(".reject-btn").forEach(btn => {
+      btn.addEventListener("click", () => this.updateFeedbackStatus(
+        btn.dataset.id, 
+        "rejected"
+      ));
+    });
+    
+    document.querySelectorAll(".delete-btn").forEach(btn => {
+      btn.addEventListener("click", () => this.deleteFeedback(
+        btn.dataset.id
+      ));
+    });
+  }
+
+  showErrorState() {
+    const tableBody = document.getElementById("feedbackTableBody");
+    tableBody.innerHTML = `
+      <tr>
+        <td colspan="7" class="error-state">
+          <i class="fas fa-exclamation-triangle"></i>
+          <p>Failed to load feedback</p>
+          <button class="action-btn retry-btn">
+            <i class="fas fa-sync-alt"></i> Retry
+          </button>
+        </td>
+      </tr>
+    `;
+    
+    document.querySelector(".retry-btn").addEventListener("click", () => this.loadFeedback());
+  }
+
+  showLoadingState(show) {
+    const loginButton = document.getElementById("loginButton");
+    const loginButtonText = document.getElementById("loginButtonText");
+    const loginButtonSpinner = document.getElementById("loginButtonSpinner");
+    
+    if (show) {
+      loginButton.disabled = true;
+      loginButtonText.textContent = "Logging in...";
+      loginButtonSpinner.style.display = "inline-block";
+    } else {
+      loginButton.disabled = false;
+      loginButtonText.textContent = "Login";
+      loginButtonSpinner.style.display = "none";
+    }
+  }
+
+  showNotification(message, type) {
+    const notification = document.getElementById("notification");
+    const notificationMessage = document.getElementById("notification-message");
+    
+    notification.className = `notification ${type}`;
+    notificationMessage.textContent = message;
+    
+    // Set appropriate icon
+    const icon = notification.querySelector("i");
+    icon.className = 
+      type === "success" ? "fas fa-check-circle" :
+      type === "error" ? "fas fa-exclamation-circle" : "fas fa-info-circle";
+    
+    notification.classList.add("show");
+    
+    setTimeout(() => {
+      notification.classList.remove("show");
+    }, 5000);
+  }
+
+  // Polling Methods
+  startPolling() {
+    this.stopPolling();
+    this.pollingInterval = setInterval(() => this.loadFeedback(), POLL_INTERVAL);
+  }
+
+  stopPolling() {
+    if (this.pollingInterval) {
+      clearInterval(this.pollingInterval);
+      this.pollingInterval = null;
+    }
+  }
+
+  // Event Listeners
+  setupEventListeners() {
+    // Login Form
+    document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      this.handleLogin(email, password);
+    });
+    
+    // Logout Button
+    document.getElementById("logoutBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      this.logout();
+    });
+    
+    // Modal close button
+    document.getElementById("closeModal").addEventListener("click", () => {
+      document.getElementById("feedbackModal").classList.remove("show");
+    });
+    
+    // Modal action buttons
+    document.getElementById("modal-approve-btn").addEventListener("click", () => {
+      if (this.currentFeedbackId) {
+        this.updateFeedbackStatus(this.currentFeedbackId, "approved");
+        document.getElementById("feedbackModal").classList.remove("show");
+      }
+    });
+    
+    document.getElementById("modal-reject-btn").addEventListener("click", () => {
+      if (this.currentFeedbackId) {
+        this.updateFeedbackStatus(this.currentFeedbackId, "rejected");
+        document.getElementById("feedbackModal").classList.remove("show");
+      }
+    });
+    
+    document.getElementById("modal-delete-btn").addEventListener("click", () => {
+      if (this.currentFeedbackId) {
+        this.deleteFeedback(this.currentFeedbackId);
+        document.getElementById("feedbackModal").classList.remove("show");
+      }
+    });
+    
+    // Close modal when clicking outside
+    document.getElementById("feedbackModal").addEventListener("click", (e) => {
+      if (e.target === this) {
+        document.getElementById("feedbackModal").classList.remove("show");
+      }
+    });
+  }
+}
+
+// Initialize the Feedback Manager when DOM is loaded
+document.addEventListener("DOMContentLoaded", () => {
+  window.feedbackManager = new FeedbackManager();
+});
+    </script>
+  </body>
+</html>

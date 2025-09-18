@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vidGen - Video Generator</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/css/pricing.css" />
+  </head>
+  <body>
+    <!-- Modern Back Home Button -->
+    <nav class="nav-back">
+      <a href="/" class="back-home">
+        <i class="fas fa-arrow-left"></i>
+        Back Home
+      </a>
+    </nav>
+    <!-- Word Tracker Component -->
+    <div class="usage-tracker">
+      <h3>Word Tracker</h3>
+      <div class="usage-details">
+        <span><span id="wordsUsed">0</span>/<span id="wordLimit">1,000</span> words used</span>
+      </div>
+    </div>
+
+    <!-- Upgrade Modal -->
+    <div class="upgrade-modal" id="upgradeModal">
+      <div class="modal-content">
+        <h3>Upgrade Your Plan</h3>
+
+        <div class="plan-option">
+          <div class="plan-header">
+            <h4>Premium 50K</h4>
+            <p class="price">$2/month</p>
+          </div>
+          <ul class="plan-features">
+            <li>50,000 words/month</li>
+            <li>Basic support</li>
+          </ul>
+          <button class="btn-plan" onclick="redirectToPayment('plan1')">
+            Choose Plan
+          </button>
+        </div>
+
+        <div class="plan-option recommended">
+          <div class="plan-header">
+            <h4>Unlimited</h4>
+            <p class="price">$3/month</p>
+          </div>
+          <ul class="plan-features">
+            <li>Unlimited words</li>
+            <li>Priority support</li>
+            <li>Advanced analytics</li>
+          </ul>
+          <button class="btn-plan" onclick="redirectToPayment('plan2')">
+            Choose Plan
+          </button>
+        </div>
+      </div>
+    </div>
+    <section class="pricing-section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <h2>Choose the plan that works for you</h2>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Plan 1 -->
+          <div class="pricing-card">
+            <div class="plan-header">
+              <h3>Plan 1</h3>
+              <div class="price">
+                <span class="amount">$2</span>
+                <span class="period">/month</span>
+              </div>
+              <a href="https://buy.stripe.com/fZeaENab63I46dyfZ4" class="btn btn-outline">Get Started</a>
+            </div>
+            <div class="plan-features">
+              <ul>
+                <li><i class="fas fa-check"></i> 50,000 words free</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Plan 2 -->
+          <div class="pricing-card featured">
+            <div class="popular-badge">Most Popular</div>
+            <div class="plan-header">
+              <h3>Plan 2</h3>
+              <div class="price">
+                <span class="amount">$3</span>
+                <span class="period">/month</span>
+              </div>
+              <a href="https://buy.stripe.com/5kA8wF972a6scBW3ch" class="btn btn-primary">Upgrade Now</a>
+            </div>
+            <div class="plan-features">
+              <p class="includes">Everything in Plan 1, plus:</p>
+              <ul>
+                <li><i class="fas fa-check"></i> Unlimited words</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script src="js/main.js"></script>
+    <script src="js/pricing.js"></script>
+  </body>
+</html>

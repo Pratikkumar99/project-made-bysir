@@ -1,0 +1,12 @@
+{
+  "name": "video-aibypass-functions",
+  "version": "1.0.0",
+  "description": "Netlify function dependencies",
+  "main": "index.js",
+  "scripts": {
+    "build": "echo 'No build step needed'"
+  },
+  "dependencies": {
+    "node-fetch": "^2.6.11"
+  }
+}

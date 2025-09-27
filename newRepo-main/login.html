@@ -417,18 +417,7 @@
         }
       });
 
-      // Guest login handler
-      guestBtn.addEventListener('click', function() {
-        localStorage.setItem('guestGenerated', 'true');
-        // Force a hard refresh to ensure UI updates
-        const redirectUrl = localStorage.getItem('redirectAfterLogin') || '/index.html';
-        if (redirectUrl) {
-          localStorage.removeItem('redirectAfterLogin');
-        }
-        window.location.href = redirectUrl + (redirectUrl.includes('?') ? '&' : '?') + 'guest=true';
-        // Also trigger a storage event to update other open tabs
-        window.dispatchEvent(new Event('storage'));
-      });
+
 
       // Clear alert when user starts typing
       emailInput.addEventListener('input', hideAlert);
